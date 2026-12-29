@@ -5,6 +5,13 @@ online two-player mode. A personal, non-commercial project.
 
 **Unity 6 · C# · Netcode for GameObjects · Unity Relay**
 
+A duel against Seto, one of the computer opponents (sped up, played with a prepared demo deck).
+
+
+https://github.com/user-attachments/assets/f986f5e6-121e-41db-8d32-22b18f3a7b4b
+
+
+
 ## What to look at
 
 | Area | File |
