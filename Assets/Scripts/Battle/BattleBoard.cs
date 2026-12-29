@@ -429,6 +429,9 @@ public class BattleBoard : MonoBehaviour
                 Image h = z.highlightOverlay;
                 h.sprite = UISkin.Sprite("glow_gold", 40);
                 h.type = Image.Type.Sliced;
+                // Only a thin frame glows around the slot, so the card under it stays visible
+                h.fillCenter = false;
+                h.pixelsPerUnitMultiplier = 2f;
                 h.color = Color.white;
                 h.raycastTarget = false;
                 RectTransform hr = h.rectTransform;
@@ -1198,6 +1201,7 @@ public class BattleBoard : MonoBehaviour
         TextMeshProUGUI title = UISkin.Text("Title", root, r.won ? "VICTORY" : "DEFEAT", UISkin.TitleFont, 110,
                                             r.won ? UISkin.Gold : UISkin.Bad);
         UISkin.Place(title.rectTransform, 0, 410, 1400, 140);
+        title.overflowMode = TextOverflowModes.Overflow;   // Ellipsis hides a line that is taller than its box
         title.fontStyle = FontStyles.Bold; title.characterSpacing = 20;
         title.outlineWidth = 0.15f; title.outlineColor = new Color32(0, 0, 0, 255);
         TextMeshProUGUI reason = UISkin.Text("Reason", root, r.reason, UISkin.BodyFont, 26, UISkin.TextLight);
@@ -1209,6 +1213,7 @@ public class BattleBoard : MonoBehaviour
         UISkin.Place(rt.rectTransform, 0, 255, 600, 30);
         TextMeshProUGUI rank = UISkin.Text("Rank", stats.transform, r.won ? r.rank : "—", UISkin.TitleFont, 84, UISkin.Gold);
         UISkin.Place(rank.rectTransform, 0, 185, 600, 100);
+        rank.overflowMode = TextOverflowModes.Overflow;
         rank.fontStyle = FontStyles.Bold;
         TextMeshProUGUI lines = UISkin.Text("Lines", stats.transform, string.Join("\n", r.statLines), UISkin.BodyFont, 22, UISkin.TextLight, TextAlignmentOptions.TopLeft);
         UISkin.Place(lines.rectTransform, 0, -95, 560, 400);
@@ -1218,6 +1223,7 @@ public class BattleBoard : MonoBehaviour
         UISkin.Place(rew.rectTransform, 360, -40, 560, 600);
         TextMeshProUGUI rwt = UISkin.Text("RewardTitle", rew.transform, r.won ? "CARD OBTAINED" : "NO REWARD", UISkin.TitleFont, 26, UISkin.Gold);
         UISkin.Place(rwt.rectTransform, 0, 255, 520, 34);
+        rwt.overflowMode = TextOverflowModes.Overflow;
         if (r.reward != null)
         {
             CardFace cf = CardFace.Create(rew.transform, r.reward, 250);
